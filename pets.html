@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Hayvonlarim — PetCare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="pets.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a class="logo" href="index.html">✣ <span>PetCare</span></a>
+      <nav>
+        <a href="index.html">Bosh sahifa</a><a href="vets.html">Veterinarlar</a
+        ><a href="shop.html">Do'kon</a
+        ><a class="active" href="pets.html">Hayvonlarim</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-icon" href="cart.html">🛒</a
+        ><a class="avatar" href="profile.html">AK</a>
+      </div>
+    </header>
+    <main>
+      <section class="top">
+        <div class="crumb">
+          <a href="index.html">Bosh sahifa</a><span>›</span><b>Hayvonlarim</b>
+        </div>
+        <h1>Hayvonlarim</h1>
+        <p>
+          Uy hayvonlaringizni qo'shing va ularning ma'lumotlarini bir joyda
+          saqlang.
+        </p>
+      </section>
+      <section class="pets-area">
+        <div class="head">
+          <div>
+            <span>MENING HAYVONLARIM</span>
+            <h2>Sevimli Hayvonlarim</h2>
+          </div>
+          <button id="add">＋ Hayvon qo'shish</button>
+        </div>
+        <div class="pet-grid" id="petGrid">
+          <article class="pet">
+            <div class="pet-icon">🐶</div>
+            <div>
+              <h3>Lucky</h3>
+              <p>It • 2 yosh</p>
+              <p>⚕️ Emlash: 12.09.2026</p>
+            </div>
+            <button class="more">⋮</button>
+          </article>
+          <article class="pet">
+            <div class="pet-icon cat">🐱</div>
+            <div>
+              <h3>Mimi</h3>
+              <p>Mushuk • 1 yosh</p>
+              <p>⚕️ Ko'rik: 25.08.2026</p>
+            </div>
+            <button class="more">⋮</button>
+          </article>
+        </div>
+        <div class="empty" id="empty">Hali hayvon qo'shilmagan.</div>
+      </section>
+    </main>
+    <div id="modal" class="modal">
+      <div class="box">
+        <button class="close" id="close">×</button>
+        <h2>Hayvon qo'shish</h2>
+        <input id="petName" placeholder="Hayvon nomi" /><select id="petType">
+          <option>It</option>
+          <option>Mushuk</option>
+          <option>Qush</option>
+          <option>Quyon</option>
+          <option>Baliq</option></select
+        ><input id="petAge" placeholder="Yoshi" /><button id="save">
+          Saqlash
+        </button>
+      </div>
+    </div>
+    <script>
+      const modal = document.getElementById("modal");
+      add.onclick = () => modal.classList.add("show");
+      close.onclick = () => modal.classList.remove("show");
+      save.onclick = () => {
+        let n = petName.value.trim(),
+          t = petType.value,
+          a = petAge.value.trim();
+        if (!n) {
+          petName.focus();
+          return;
+        }
+        let icon =
+          t === "Mushuk"
+            ? "🐱"
+            : t === "Qush"
+              ? "🦜"
+              : t === "Quyon"
+                ? "🐰"
+                : t === "Baliq"
+                  ? "🐟"
+                  : "🐶";
+        let card = document.createElement("article");
+        card.className = "pet";
+        card.innerHTML = `<div class="pet-icon">${icon}</div><div><h3>${n}</h3><p>${t} • ${a || "—"} yosh</p><p>⚕️ Sog'liq nazorati</p></div><button class="more">⋮</button>`;
+        petGrid.appendChild(card);
+        modal.classList.remove("show");
+        petName.value = "";
+        petAge.value = "";
+      };
+    </script>
+  </body>
+</html>
